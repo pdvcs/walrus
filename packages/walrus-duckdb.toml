@@ -8,8 +8,9 @@ description = "In-process analytical SQL database; the standalone command-line s
 #   Release date: "published_at" field on each release (ISO 8601) — captured automatically
 #   Checksum:     per-asset "digest" field ("sha256:…") — configured below
 #
-# Serves the CLI only (duckdb_cli-*), not libduckdb-* or static-libs-*. Asset names carry no
-# version, so the filename is identical across releases; the version lives in the storage path.
+# Serves the CLI only (duckdb_cli-* in 1.x, duckdb-cli-* in 2.x), not the shared/static libs.
+# Asset names carry no version, so the filename is identical across releases within a naming
+# scheme; the version lives in the storage path.
 
 [discovery]
 type = "github-releases"
@@ -19,7 +20,7 @@ tag_pattern = "^v(\\d+\\.\\d+\\.\\d+)$"
 
 [versioning]
 type = "semver"
-version_group_extract = "^(\\d+\\.\\d+)" # DuckDB minors are the release series: 1.4, 1.5
+version_group_extract = "^(\\d+\\.\\d+)" # DuckDB minors are the release series: 1.5, 2.0
 # Floor: v1.4.2 is the oldest release with a GitHub per-asset digest on all three served
 # platforms. v1.3.1-v1.4.1 have digests but publish no duckdb_cli-osx-arm64.zip (macOS ships as
 # osx-universal there), and v1.3.0 and older have no digests at all.
@@ -28,13 +29,24 @@ lts_support = false
 
 [retention]
 versions_per_group = 2
-groups_to_keep = 2 # 1.5 and 1.4; 1.4 is still receiving patch releases (v1.4.5, 2026-06-17)
+groups_to_keep = 2 # 2.0 and 1.5
 cooling_off_days = 7
 
 [checksum]
 # Per-asset digest from the GitHub API; DuckDB attaches no sidecar checksum files.
 type = "github-asset-digest"
 algorithm = "sha256"
+
+# Asset naming changed at 2.0: 1.x publishes `duckdb_cli-{os}-{arch}.zip`, 2.x publishes
+# `duckdb-cli-{os}-{arch}.tar.gz` (hyphen, tarball). Each os/arch is therefore declared twice,
+# once per naming scheme. Matching is by exact asset name, so a release matches exactly one block
+# per platform and the other is skipped; the served filename is the matched upstream asset name.
+#
+# Windows: 2.x keeps a .zip from 2.0.1 on (2.0.0 shipped .tar.gz only), and .zip is what 1.x
+# Windows users already get, so 2.0.0 has no Windows artifact. Listing the .tar.gz as well would
+# double-match 2.0.1 and leave the winner to declaration order.
+
+# --- 1.x naming ---
 
 [[platforms]]
 os = "windows"
@@ -59,6 +71,32 @@ os_upstream = "linux"
 arch_upstream = "amd64"
 extension = "zip" # not the -musl variant; that is a different asset name
 filename_template = "duckdb_cli-{os}-{arch}.{ext}"
+
+# --- 2.x naming ---
+
+[[platforms]]
+os = "windows"
+arch = "x86-64"
+os_upstream = "windows"
+arch_upstream = "amd64"
+extension = "zip"
+filename_template = "duckdb-cli-{os}-{arch}.{ext}"
+
+[[platforms]]
+os = "macos"
+arch = "arm64"
+os_upstream = "osx"
+arch_upstream = "arm64"
+extension = "tar.gz"
+filename_template = "duckdb-cli-{os}-{arch}.{ext}"
+
+[[platforms]]
+os = "linux"
+arch = "x86-64"
+os_upstream = "linux"
+arch_upstream = "amd64"
+extension = "tar.gz" # not the -musl variant; that is a different asset name
+filename_template = "duckdb-cli-{os}-{arch}.{ext}"
 
 [vulnerabilities]
 # duckdb:duckdb — 56 dictionary entries (verified live against the NVD CPE dictionary 2026-10-07).
