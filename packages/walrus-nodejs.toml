@@ -53,6 +53,14 @@ extension = "tar.xz"
 url_template = "https://nodejs.org/dist/v{version}/node-v{version}-linux-x64.tar.xz"
 
 [[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux-arm64"
+arch_upstream = "arm64"
+extension = "tar.xz"
+url_template = "https://nodejs.org/dist/v{version}/node-v{version}-linux-arm64.tar.xz"
+
+[[platforms]]
 os = "macos"
 arch = "x86-64"
 os_upstream = "osx-x64-tar"

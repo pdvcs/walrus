@@ -65,6 +65,14 @@ extension = ""
 filename_template = "jq-{os}-{arch}"
 
 [[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "arm64"
+extension = ""
+filename_template = "jq-{os}-{arch}"
+
+[[platforms]]
 os = "macos"
 arch = "arm64"
 os_upstream = "macos"

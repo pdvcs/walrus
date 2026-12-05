@@ -65,13 +65,13 @@ extension = "tar.gz"
 filename_template = "cpython-{version}+{tag}-{arch}-{os}-install_only.{ext}"
 
 # Uncomment to add more platforms:
-# [[platforms]]
-# os = "linux"
-# arch = "arm64"
-# os_upstream = "unknown-linux-gnu"
-# arch_upstream = "aarch64"
-# extension = "tar.gz"
-# filename_template = "cpython-{version}+{tag}-{arch}-{os}-install_only.{ext}"
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "unknown-linux-gnu"
+arch_upstream = "aarch64"
+extension = "tar.gz"
+filename_template = "cpython-{version}+{tag}-{arch}-{os}-install_only.{ext}"
 
 [vulnerabilities]
 # python:python 631 entries, python:cpython 1 entry (verified 2026-07-08). OSV Bitnami/python.

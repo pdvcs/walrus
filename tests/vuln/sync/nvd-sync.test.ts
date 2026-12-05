@@ -19,6 +19,7 @@ import {
   MAX_NVD_DATE_WINDOW_MS,
   NVD_LASTMOD_LAG_MARGIN_MS,
 } from "../../../src/vuln/sync/nvd-sync.js";
+import { evaluateRange } from "../../../src/vuln/version-ranges.js";
 
 const TEST_DB_URL =
   process.env.DATABASE_URL ?? "postgresql://walrus:walrus@localhost:5432/walrus_test";
@@ -411,6 +412,80 @@ describe("nvd-sync ingestion", () => {
 
     expect(result.rows).toHaveLength(1);
     expect(result.rows[0]).toMatchObject({ package_name: PKG, exact_version: "0.9.5" });
+  });
+
+  it("keeps the CPE update component, so a pre-release pin does not match the GA release", () => {
+    // Shape of CVE-2026-111497: microsoft:.net pinned at 11.0.0 only with update preview1/rc2,
+    // next to an ordinary 10.0 range. Reading `version` alone stored both pins as "11.0.0" and
+    // flagged runtime 11.0.0 GA (and so .NET SDK 11.0.100).
+    const cpe = (criteria: string, extra: Record<string, string> = {}) => ({
+      vulnerable: true,
+      criteria,
+      matchCriteriaId: criteria,
+      ...extra,
+    });
+    const item = {
+      cve: {
+        id: "CVE-2026-111497",
+        configurations: [
+          {
+            nodes: [
+              {
+                operator: "OR",
+                negate: false,
+                cpeMatch: [
+                  cpe("cpe:2.3:a:microsoft:.net:*:*:*:*:*:*:*:*", {
+                    versionStartIncluding: "10.0.0",
+                    versionEndExcluding: "10.0.14",
+                  }),
+                  cpe("cpe:2.3:a:microsoft:.net:11.0.0:preview1:*:*:*:*:*:*"),
+                  cpe("cpe:2.3:a:microsoft:.net:11.0.0:rc2:*:*:*:*:*:*"),
+                  cpe("cpe:2.3:a:microsoft:.net:11.0.0:-:*:*:*:*:*:*"),
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    } as unknown as NvdCveItem;
+
+    const { rows } = extractAffects(item, new Map([["microsoft:.net", [PKG]]]));
+
+    expect(rows.map((r) => r.exact_version)).toEqual([
+      null,
+      "11.0.0-preview1",
+      "11.0.0-rc2",
+      // update `-` (NA) carries no qualifier: a plain pin is still the plain version.
+      "11.0.0",
+    ]);
+
+    const affects = (version: string) =>
+      rows.some(
+        (r) =>
+          evaluateRange(version, {
+            versionStart: r.version_start,
+            versionStartExcl: r.version_start_excl,
+            versionEnd: r.version_end,
+            versionEndExcl: r.version_end_excl,
+            exactVersion: r.exact_version,
+          }).matched,
+      );
+    const pinsOnly = rows.slice(1, 3);
+    const pinned = (version: string) =>
+      pinsOnly.some(
+        (r) =>
+          evaluateRange(version, {
+            versionStart: null,
+            versionStartExcl: false,
+            versionEnd: null,
+            versionEndExcl: false,
+            exactVersion: r.exact_version,
+          }).matched,
+      );
+    expect(pinned("11.0.0")).toBe(false);
+    expect(pinned("11.0.0-preview1")).toBe(true);
+    expect(affects("10.0.13")).toBe(true);
+    expect(affects("10.0.15")).toBe(false);
   });
 
   describe("incrementalNvdSync + cursor (msw)", () => {

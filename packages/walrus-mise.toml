@@ -55,6 +55,14 @@ extension = "tar.gz"
 filename_template = "mise-v{version}-{os}-{arch}.{ext}"
 
 [[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "arm64"
+extension = "tar.gz"
+filename_template = "mise-v{version}-{os}-{arch}.{ext}"
+
+[[platforms]]
 os = "macos"
 arch = "arm64"
 os_upstream = "macos"

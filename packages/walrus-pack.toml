@@ -56,6 +56,14 @@ extension = "tgz"
 filename_template = "pack-v{version}-{os}.{ext}"
 
 [[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux-arm64"
+arch_upstream = "arm64"
+extension = "tgz"
+filename_template = "pack-v{version}-{os}.{ext}"
+
+[[platforms]]
 os = "macos"
 arch = "arm64"
 os_upstream = "macos"

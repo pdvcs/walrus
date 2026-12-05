@@ -54,23 +54,23 @@ extension = "zip"
 url_template = "https://update.code.visualstudio.com/{version}/{os}/stable"
 filename_template = "VSCode-{version}-{os}.{ext}"
 
-[[platforms]]
-os = "windows"
-arch = "arm64"
-os_upstream = "win32-arm64-archive"
-arch_upstream = "arm64"
-extension = "zip"
-url_template = "https://update.code.visualstudio.com/{version}/{os}/stable"
-filename_template = "VSCode-{version}-{os}.{ext}"
+# [[platforms]]
+# os = "windows"
+# arch = "arm64"
+# os_upstream = "win32-arm64-archive"
+# arch_upstream = "arm64"
+# extension = "zip"
+# url_template = "https://update.code.visualstudio.com/{version}/{os}/stable"
+# filename_template = "VSCode-{version}-{os}.{ext}"
 
-[[platforms]]
-os = "macos"
-arch = "x86-64"
-os_upstream = "darwin" # Intel build; the arm64 one is explicitly suffixed
-arch_upstream = "x64"
-extension = "zip"
-url_template = "https://update.code.visualstudio.com/{version}/{os}/stable"
-filename_template = "VSCode-{version}-{os}-{arch}.{ext}"
+# [[platforms]]
+# os = "macos"
+# arch = "x86-64"
+# os_upstream = "darwin" # Intel build; the arm64 one is explicitly suffixed
+# arch_upstream = "x64"
+# extension = "zip"
+# url_template = "https://update.code.visualstudio.com/{version}/{os}/stable"
+# filename_template = "VSCode-{version}-{os}-{arch}.{ext}"
 
 [[platforms]]
 os = "macos"
@@ -90,14 +90,14 @@ extension = "tar.gz"
 url_template = "https://update.code.visualstudio.com/{version}/{os}/stable"
 filename_template = "VSCode-{version}-{os}.{ext}"
 
-[[platforms]]
-os = "linux"
-arch = "arm64"
-os_upstream = "linux-arm64"
-arch_upstream = "arm64"
-extension = "tar.gz"
-url_template = "https://update.code.visualstudio.com/{version}/{os}/stable"
-filename_template = "VSCode-{version}-{os}.{ext}"
+# [[platforms]]
+# os = "linux"
+# arch = "arm64"
+# os_upstream = "linux-arm64"
+# arch_upstream = "arm64"
+# extension = "tar.gz"
+# url_template = "https://update.code.visualstudio.com/{version}/{os}/stable"
+# filename_template = "VSCode-{version}-{os}.{ext}"
 
 [vulnerabilities]
 # microsoft:visual_studio_code 863 entries (verified 2026-08-27).

@@ -56,6 +56,14 @@ extension = "tar.gz"
 filename_template = "edit-{version}-{arch}-{os}.{ext}"
 
 [[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux-gnu"
+arch_upstream = "aarch64"
+extension = "tar.gz"
+filename_template = "edit-{version}-{arch}-{os}.{ext}"
+
+[[platforms]]
 os = "macos"
 arch = "arm64"
 os_upstream = "apple-darwin"

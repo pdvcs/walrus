@@ -61,13 +61,13 @@ arch_upstream = "x86_64"
 extension = "tar.gz"
 filename_template = "uv-{arch}-{os}.{ext}"
 
-# [[platforms]]
-# os = "linux"
-# arch = "arm64"
-# os_upstream = "unknown-linux-gnu"
-# arch_upstream = "aarch64"
-# extension = "tar.gz"
-# filename_template = "uv-{arch}-{os}.{ext}"
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "unknown-linux-gnu"
+arch_upstream = "aarch64"
+extension = "tar.gz"
+filename_template = "uv-{arch}-{os}.{ext}"
 
 [vulnerabilities]
 # No NVD CPE presence for Astral uv (verified absent 2026-07-08) — OSV-only tracking.

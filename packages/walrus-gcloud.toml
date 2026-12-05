@@ -69,6 +69,14 @@ arch_upstream = "x86_64"
 extension = "tar.gz"
 url_template = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-{version}-{os}-{arch}.{ext}"
 
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "arm"
+extension = "tar.gz"
+url_template = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-{version}-{os}-{arch}.{ext}"
+
 # No [vulnerabilities] section, deliberately. NVD has no CPE for the Google Cloud CLI (probed
 # google:cloud_sdk, google_cloud_sdk, cloud_cli, gcloud, google-cloud-sdk and a keyword search
 # for "google cloud sdk": 0 results each, 2026-10-07), and it is not published to PyPI or Go, so

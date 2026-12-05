@@ -101,6 +101,14 @@ extension = "tar.gz"
 filename_template = "powershell-{version}-{os}-{arch}.{ext}"
 
 [[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "arm64"
+extension = "tar.gz"
+filename_template = "powershell-{version}-{os}-{arch}.{ext}"
+
+[[platforms]]
 os = "macos"
 arch = "arm64"
 os_upstream = "osx"

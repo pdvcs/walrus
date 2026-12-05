@@ -58,6 +58,13 @@ arch_upstream = "x86_64"
 extension = "tar.gz"
 
 [[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "unknown-linux-gnu"
+arch_upstream = "aarch64"
+extension = "tar.gz"
+
+[[platforms]]
 os = "macos"
 arch = "arm64"
 os_upstream = "apple-darwin"

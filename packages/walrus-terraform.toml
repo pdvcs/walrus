@@ -67,6 +67,14 @@ arch_upstream = "amd64"
 extension = "zip"
 url_template = "https://releases.hashicorp.com/terraform/{version}/terraform_{version}_{os}_{arch}.{ext}"
 
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "arm64"
+extension = "zip"
+url_template = "https://releases.hashicorp.com/terraform/{version}/terraform_{version}_{os}_{arch}.{ext}"
+
 [vulnerabilities]
 # hashicorp:terraform — 185 dictionary entries (verified live against the NVD CPE dictionary
 # 2026-10-07). OSV's Go ecosystem tracks the CLI module (GO-* and GHSA advisories).

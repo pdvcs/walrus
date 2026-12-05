@@ -10,7 +10,7 @@ description = "Production-ready OpenJDK distribution"
 
 [discovery]
 type = "json-api"
-explicit_versions = [11, 17, 21, 25]
+explicit_versions = [11, 17, 21, 25, 27]
 release_url_template = "https://api.adoptium.net/v3/assets/feature_releases/{major_version}/ga?architecture={arch}&image_type=jdk&os={os}&page=0&page_size={page_size}&sort_method=DEFAULT&sort_order=DESC"
 release_date_field = "timestamp" # ISO 8601 publish timestamp on each release object
 
@@ -59,12 +59,12 @@ os_upstream = "linux"
 arch_upstream = "x64"
 extension = "tar.gz"
 
-# [[platforms]]
-# os = "linux"
-# arch = "arm64"
-# os_upstream = "linux"
-# arch_upstream = "aarch64"
-# extension = "tar.gz"
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "aarch64"
+extension = "tar.gz"
 
 [vulnerabilities]
 # NVD CPE 2.3 vendor:product pairs (first = primary). Carried from vulncheck's

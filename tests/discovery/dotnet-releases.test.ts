@@ -346,6 +346,37 @@ describe("DotnetReleasesStrategy", () => {
     expect(kept.map((v) => v.version)).toEqual(["10.0.12", "10.0.11"]);
   });
 
+  it("skips preview and RC releases so they never take a retention slot", async () => {
+    // Shape of a freshly-GA channel: one GA release followed by its RCs and previews.
+    server.use(
+      http.get(URL, () =>
+        HttpResponse.json({
+          releases: [
+            release("2026-11-10", sdkEntry("11.0.100", "11.0.0"), [], "11.0.0"),
+            release(
+              "2026-10-25",
+              sdkEntry("11.0.100-rc.3.26522.148", "11.0.0-rc.3.26522.148"),
+              [],
+              "11.0.0-rc.3.26522.148",
+            ),
+            release(
+              "2026-08-11",
+              sdkEntry("11.0.100-preview.7.26381.103", "11.0.0-preview.7.26381.103"),
+              [],
+              "11.0.0-preview.7.26381.103",
+            ),
+          ],
+        }),
+      ),
+    );
+
+    const versions = await new DotnetReleasesStrategy().discoverVersions(HOSTING_CONFIG);
+
+    expect(versions.map((v) => v.version)).toEqual(["11.0.0"]);
+    const kept = selectRetentionWindow(versions, HOSTING_CONFIG.retention);
+    expect(kept.map((v) => v.version)).toEqual(["11.0.0"]);
+  });
+
   it("merges multiple channel documents and keeps one group per channel", async () => {
     useTwoChannels();
 

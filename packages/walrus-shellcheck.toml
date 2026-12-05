@@ -63,6 +63,14 @@ arch_upstream = "x86_64"
 extension = "tar.xz"
 filename_template = "shellcheck-v{version}.{os}.{arch}.{ext}"
 
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "aarch64"
+extension = "tar.xz"
+filename_template = "shellcheck-v{version}.{os}.{arch}.{ext}"
+
 [vulnerabilities]
 # NVD lists the product under the vendor "vidarholen": cpe:2.3:a:vidarholen:shellcheck
 # (verified 2026-10-14). koalaman:shellcheck returns 0.

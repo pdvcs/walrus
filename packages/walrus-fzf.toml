@@ -1,0 +1,79 @@
+name = "fzf"
+display_name = "fzf"
+vendor = "junegunn"
+website = "https://github.com/junegunn/fzf"
+description = "General-purpose command-line fuzzy finder"
+
+# GitHub Releases API capabilities:
+#   Release date: "published_at" field on each release (ISO 8601) — captured automatically
+#   Checksum:     per-asset "digest" field ("sha256:…") — configured below
+#                 (upstream also publishes a fzf_<version>_checksums.txt manifest, but the digest
+#                 needs no extra fetch)
+
+[discovery]
+type = "github-releases"
+repo = "junegunn/fzf"
+include_prereleases = false
+tag_pattern = "^v(\\d+\\.\\d+\\.\\d+)$"
+
+[versioning]
+type = "semver"
+# fzf is pre-1.0 and bumps the minor for ordinary releases (a minor is not a maintained series),
+# so one group per major makes versions_per_group the "last N releases" knob.
+version_group_extract = "^(\\d+)"
+# Digest floor: v0.63.0 (2025-06-27) is the oldest release whose assets carry a GitHub per-asset
+# digest. v0.62.0 and earlier have none, and would be served unverified.
+min_version = "0.63.0"
+lts_support = false
+
+[retention]
+versions_per_group = 3 # the last three releases
+groups_to_keep = 1
+cooling_off_days = 3
+
+[checksum]
+type = "github-asset-digest"
+algorithm = "sha256"
+
+# Tags carry a "v" prefix that the asset filenames do not: fzf-0.75.0-linux_amd64.tar.gz.
+# Archives only — the .deb/.msi installers are deliberately not served.
+
+[[platforms]]
+os = "linux"
+arch = "x86-64"
+os_upstream = "linux"
+arch_upstream = "amd64"
+extension = "tar.gz"
+filename_template = "fzf-{version}-{os}_{arch}.{ext}"
+
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "arm64"
+extension = "tar.gz"
+filename_template = "fzf-{version}-{os}_{arch}.{ext}"
+
+[[platforms]]
+os = "windows"
+arch = "x86-64"
+os_upstream = "windows"
+arch_upstream = "amd64"
+extension = "zip"
+filename_template = "fzf-{version}-{os}_{arch}.{ext}"
+
+[[platforms]]
+os = "macos"
+arch = "arm64"
+os_upstream = "darwin"
+arch_upstream = "arm64"
+extension = "tar.gz"
+filename_template = "fzf-{version}-{os}_{arch}.{ext}"
+
+[vulnerabilities]
+# NVD has junegunn:fzf (CPE dictionary probed 2026-12-05: 174 entries, the only fzf vendor:product
+# a keyword search returns). OSV tracks the repository's go.mod module under the Go ecosystem
+# (verified 2026-12-05: returns GHSA-7rj6-7pqx-v7rm).
+cpes = ["junegunn:fzf"]
+osv = { ecosystem = "Go", name = "github.com/junegunn/fzf" }
+aliases = ["fzf", "fuzzy finder"]

@@ -57,6 +57,14 @@ extension = "tar.gz"
 filename_template = "starship-{arch}-{os}.{ext}"
 
 [[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "unknown-linux-musl"
+arch_upstream = "aarch64"
+extension = "tar.gz"
+filename_template = "starship-{arch}-{os}.{ext}"
+
+[[platforms]]
 os = "macos"
 arch = "arm64"
 os_upstream = "apple-darwin"

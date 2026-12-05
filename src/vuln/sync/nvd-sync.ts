@@ -103,6 +103,19 @@ export function extractCvss(item: NvdCveItem): ExtractedCvss {
 }
 
 /**
+ * The exact version a CPE names, including its `update` component when that is a concrete value.
+ *
+ * NVD pins pre-releases in `update`, not `version`: CVE-2026-111497 lists `microsoft:.net:11.0.0`
+ * nine times with update `preview1`…`rc2` and never as plain 11.0.0. Reading `version` alone
+ * collapsed all nine to "11.0.0" and flagged the 11.0.0 GA release the CVE does not name. Joined
+ * as a semver pre-release ("11.0.0-preview1"), the strict-semver path in `compareVersions` orders
+ * it below 11.0.0, so the GA release no longer equals it. `*` (ANY) and `-` (NA) add nothing.
+ */
+function withUpdate(version: string, update: string): string {
+  return update === "*" || update === "-" || update === "" ? version : `${version}-${update}`;
+}
+
+/**
  * Build cve_affects rows (source 'nvd') for the packages we track.
  *
  * `exclusions` (package name → `cpe_exclude` rules) withholds a CPE from a package even though
@@ -136,7 +149,8 @@ export function extractAffects(
         // does not apply to this entry at all). Both yield no exact version to match on, but
         // only ANY may be read as "all versions" — see WAL-69 and `findBlockingCve`.
         const versionNa = parsed.version === "-";
-        const exactVersion = parsed.version !== "*" && !versionNa ? parsed.version : null;
+        const exactVersion =
+          parsed.version !== "*" && !versionNa ? withUpdate(parsed.version, parsed.update) : null;
         const versionStart = m.versionStartIncluding ?? m.versionStartExcluding ?? null;
         const versionEnd = m.versionEndIncluding ?? m.versionEndExcluding ?? null;
         // Same criteria can appear in multiple nodes with different ranges, so

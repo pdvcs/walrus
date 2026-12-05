@@ -71,6 +71,14 @@ arch_upstream = "x86_64"
 extension = "tar.gz"
 filename_template = "eza_{arch}-{os}.{ext}"
 
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "unknown-linux-gnu"
+arch_upstream = "aarch64"
+extension = "tar.gz"
+filename_template = "eza_{arch}-{os}.{ext}"
+
 [vulnerabilities]
 # No NVD CPE presence for eza (verified absent 2026-09-12: "eza_project:eza" and
 # "eza-community:eza" both return zero dictionary entries, and a keyword search for "eza"

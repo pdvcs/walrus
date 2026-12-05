@@ -33,8 +33,8 @@ cooling_off_days = 3
 [checksum]
 type = "none"
 
-# Platform scope matches azuljdk: macOS arm64 only. The other platforms are one uncommenting
-# away; name_must_contain keeps the archive and excludes the .deb/.rpm/.msi/.dmg and musl builds
+# Platform scope matches azuljdk: macOS arm64 and Linux (x86-64, arm64). The other platforms
+# are one uncommenting away; name_must_contain keeps the archive and excludes the .deb/.rpm/.msi/.dmg and musl builds
 # the API lists alongside it.
 
 # [[platforms]]
@@ -53,13 +53,21 @@ arch_upstream = "aarch64"
 extension = "tar.gz"
 name_must_contain = "macosx_aarch64.tar.gz"
 
-# [[platforms]]
-# os = "linux"
-# arch = "x86-64"
-# os_upstream = "linux"
-# arch_upstream = "x86_64"
-# extension = "tar.gz"
-# name_must_contain = "linux_x64.tar.gz" # excludes linux_musl_x64
+[[platforms]]
+os = "linux"
+arch = "x86-64"
+os_upstream = "linux"
+arch_upstream = "x86_64"
+extension = "tar.gz"
+name_must_contain = "linux_x64.tar.gz" # excludes linux_musl_x64
+
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "aarch64"
+extension = "tar.gz"
+name_must_contain = "linux_aarch64.tar.gz" # excludes linux_musl_aarch64
 
 [vulnerabilities]
 # Same CPE pairs as azuljdk: azul:zulu for Azul-specific advisories, oracle:openjdk for upstream

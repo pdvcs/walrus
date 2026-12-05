@@ -72,6 +72,14 @@ arch_upstream = "amd64"
 extension = "zip" # not the -musl variant; that is a different asset name
 filename_template = "duckdb_cli-{os}-{arch}.{ext}"
 
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "arm64"
+extension = "zip"
+filename_template = "duckdb_cli-{os}-{arch}.{ext}"
+
 # --- 2.x naming ---
 
 [[platforms]]
@@ -96,6 +104,14 @@ arch = "x86-64"
 os_upstream = "linux"
 arch_upstream = "amd64"
 extension = "tar.gz" # not the -musl variant; that is a different asset name
+filename_template = "duckdb-cli-{os}-{arch}.{ext}"
+
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "arm64"
+extension = "tar.gz"
 filename_template = "duckdb-cli-{os}-{arch}.{ext}"
 
 [vulnerabilities]

@@ -85,6 +85,14 @@ export class DotnetReleasesStrategy implements DiscoveryStrategy {
     const version = str(entry.version);
     if (!version) return null;
 
+    // A new channel's document lists its previews and RCs alongside GA (11.0.0-rc.3.26522.148,
+    // 11.0.0-preview.7.…). Those are never served, and left in they would fill a retention slot
+    // in the newest group until its second GA patch ships.
+    if (semver.prerelease(version) !== null) {
+      log.debug({ version }, "dotnet-releases: prerelease version, skipping");
+      return null;
+    }
+
     const versionGroup = extractVersionGroup(version, config.versioning.version_group_extract);
     if (versionGroup === null) {
       log.debug({ version }, "dotnet-releases: version did not match version_group_extract");

@@ -61,13 +61,14 @@ arch_upstream = "x86_64"
 extension = "tar.gz"
 filename_template = "ripgrep-{version}-{arch}-{os}.{ext}"
 
-# [[platforms]]
-# os = "linux"
-# arch = "arm64"
-# os_upstream = "unknown-linux-gnu"
-# arch_upstream = "aarch64"
-# extension = "tar.gz"
-# filename_template = "ripgrep-{version}-{arch}-{os}.{ext}"
+# gnu, not musl as on x86-64: 15.x publishes no aarch64 musl build (16.0.0 has both).
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "unknown-linux-gnu"
+arch_upstream = "aarch64"
+extension = "tar.gz"
+filename_template = "ripgrep-{version}-{arch}-{os}.{ext}"
 
 [vulnerabilities]
 # ripgrep_project:ripgrep 71 entries (verified 2026-07-08).

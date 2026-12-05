@@ -65,6 +65,14 @@ extension = "tar.gz"
 filename_template = "micro-{version}-{os}.{ext}"
 
 [[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux-arm64"
+arch_upstream = "arm64"
+extension = "tar.gz"
+filename_template = "micro-{version}-{os}.{ext}"
+
+[[platforms]]
 os = "macos"
 arch = "arm64"
 os_upstream = "macos-arm64"

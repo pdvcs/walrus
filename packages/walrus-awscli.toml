@@ -1,5 +1,5 @@
-name = "aws"
-display_name = "AWS CLI Package"
+name = "awscli"
+display_name = "AWS CLI"
 vendor = "Amazon"
 website = "https://aws.amazon.com/cli/"
 description = "AWS Command Line Interface"
@@ -99,6 +99,14 @@ os = "linux"
 arch = "x86-64"
 os_upstream = "linux"
 arch_upstream = "x86_64"
+extension = "zip"
+url_template = "https://awscli.amazonaws.com/awscli-exe-{os}-{arch}.{ext}"
+
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "aarch64"
 extension = "zip"
 url_template = "https://awscli.amazonaws.com/awscli-exe-{os}-{arch}.{ext}"
  

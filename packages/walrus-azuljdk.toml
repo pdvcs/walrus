@@ -55,21 +55,21 @@ arch_upstream = "aarch64"
 extension = "tar.gz"
 name_must_contain = "macosx_aarch64.tar.gz"
 
-# [[platforms]]
-# os = "linux"
-# arch = "x86-64"
-# os_upstream = "linux"
-# arch_upstream = "x86_64"
-# extension = "tar.gz"
-# name_must_contain = "linux_x64.tar.gz" # excludes linux_musl_x64
+[[platforms]]
+os = "linux"
+arch = "x86-64"
+os_upstream = "linux"
+arch_upstream = "x86_64"
+extension = "tar.gz"
+name_must_contain = "linux_x64.tar.gz" # excludes linux_musl_x64
 
-# [[platforms]]
-# os = "linux"
-# arch = "arm64"
-# os_upstream = "linux"
-# arch_upstream = "aarch64"
-# extension = "tar.gz"
-# name_must_contain = "linux_aarch64.tar.gz" # excludes linux_musl_aarch64
+[[platforms]]
+os = "linux"
+arch = "arm64"
+os_upstream = "linux"
+arch_upstream = "aarch64"
+extension = "tar.gz"
+name_must_contain = "linux_aarch64.tar.gz" # excludes linux_musl_aarch64
 
 [vulnerabilities]
 # azul:zulu 83 entries; oracle:openjdk upstream CVEs apply to Zulu builds (verified 2026-07-08).

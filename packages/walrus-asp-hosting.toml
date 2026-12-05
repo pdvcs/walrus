@@ -2,14 +2,14 @@
 #
 # The hosting bundle installs the ASP.NET Core runtime, the .NET runtime and the IIS
 # ASP.NET Core Module (ANCM). Its version tracks the ASP.NET Core runtime directly
-# (8.0.31 and 10.0.12 at time of writing), so unlike the SDK there is no normalisation
+# (8.0.31, 10.0.12 and 11.0.0 at time of writing), so unlike the SDK there is no normalisation
 # step: the served version is exactly what NVD names.
 #
 # Source and strategy are shared with `walrus-dotnetsdk.toml`: each channel document carries
 # an `aspnetcore-runtime` object per release, whose `files[]` includes the single
 # `dotnet-hosting-<version>-win.exe` entry (with an empty `rid`). The `.exe` is an
 # installer, and it is the artifact this package serves. .NET publishes one document per
-# channel (not one index), so `url` names both the LTS lines this package supports.
+# channel (not one index), so `url` names every line this package supports.
 
 name = "asp-hosting"
 display_name = "ASP.NET Core Hosting Bundle"
@@ -19,8 +19,10 @@ description = "ASP.NET Core Windows Hosting Bundle (runtime + IIS ASP.NET Core M
 
 [discovery]
 type = "dotnet-releases"
-# .NET 10 (current LTS) and .NET 8 (maintenance LTS). 9.0 is STS and deliberately not served.
+# .NET 11 (STS, released 2026-11-10), .NET 10 (current LTS) and .NET 8 (maintenance LTS). 11.0 is
+# served despite being STS (unlike 9.0, which was skipped): its hosting bundle is in demand.
 url = [
+  "https://raw.githubusercontent.com/dotnet/core/main/release-notes/11.0/releases.json",
   "https://raw.githubusercontent.com/dotnet/core/main/release-notes/10.0/releases.json",
   "https://raw.githubusercontent.com/dotnet/core/main/release-notes/8.0/releases.json",
 ]
@@ -37,10 +39,10 @@ min_version = "8.0"
 lts_support = false
 
 [retention]
-# The newest two patches of each served series (10.0.12/10.0.11 and 8.0.31/8.0.30).
+# The newest two patches of each served series (11.0.x, 10.0.x and 8.0.x).
 versions_per_group = 2
-# One group per served channel: 10.0 and 8.0. Both must be kept, so this is 2 rather than 1.
-groups_to_keep = 2
+# One group per served channel: 11.0, 10.0 and 8.0. All must be kept, so this is 3.
+groups_to_keep = 3
 cooling_off_days = 3
 
 # No [checksum] section: the SHA-512 comes inline from the channel document.
